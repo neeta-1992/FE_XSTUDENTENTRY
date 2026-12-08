@@ -8,7 +8,7 @@ function App() {
     const fetchJoke = async () => {
         setLoading(true)
         try {
-            const { data } = await axios.get('https://v2.jokeapi.dev/joke/Any?type=single')
+            const { data } = await axios.get('https://official-joke-api.appspot.com/random_joke')
             setJoke(data)
             setError(null);
         } catch (error) {
@@ -24,7 +24,7 @@ function App() {
             <h1>Random Joke</h1>
             <p>Click the button to fetch a fresh one.</p>
             <button onClick={fetchJoke} disabled={loading}>
-                {loading ? 'Fetching...' : 'Fetch Joke'}
+                {loading ? 'Fetching...' : 'Fetch joke'}
             </button>
             {error && (
                 <p style={{ color: 'red' }}>
