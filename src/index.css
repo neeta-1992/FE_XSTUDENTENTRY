@@ -1,0 +1,52 @@
+body {
+    background-color: #f4f4f4;
+    height: 100vh;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+    margin: 0;
+    padding: 0;
+}
+
+#root {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+
+.fetch_jock_section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #fff;
+    width: 400px;
+    margin: 0px auto;
+    padding: 20px;
+    flex-direction: column;
+    text-align: center;
+    gap: 10px;
+}
+
+button {
+    background: #009BFF;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+h1 {
+    font-size: 25px;
+}
+
+p {
+    font-size: 15px;
+}

@@ -1,0 +1,47 @@
+import { useState } from 'react'
+import axios from 'axios'
+
+function App() {
+    const [joke, setJoke] = useState(null)
+    const [error, setError] = useState(null)
+    const [loading, setLoading] = useState(false)
+    const fetchJoke = async () => {
+        setLoading(true)
+        try {
+            const { data } = await axios.get('https://v2.jokeapi.dev/joke/Any?type=single')
+            setJoke(data)
+            setError(null);
+        } catch (error) {
+            console.error('Failed to fetch joke:', error)
+            setError('Could not fetch a joke. Try again.');
+        } finally {
+            setLoading(false)
+        }
+    }
+
+    return (
+        <div className="fetch_jock_section">
+            <h1>Random Joke</h1>
+            <p>Click the button to fetch a fresh one</p>
+            <button onClick={fetchJoke} disabled={loading}>
+                {loading ? 'Fetching...' : 'Fetch Joke'}
+            </button>
+            {error && (
+                <p style={{ color: 'red' }}>
+                    {error}
+                    <br />
+                    <a href="#" onClick={fetchJoke}>
+                        Try again
+                    </a>
+                </p>
+            )}
+            {joke && (
+                <p>
+                    {joke.joke}
+                </p>
+            )}
+        </div>
+    )
+}
+
+export default App
