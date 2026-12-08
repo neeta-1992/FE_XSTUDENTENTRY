@@ -22,7 +22,7 @@ function App() {
     return (
         <div className="fetch_jock_section">
             <h1>Random Joke</h1>
-            <p>Click the button to fetch a fresh one</p>
+            <p>Click the button to fetch a fresh one.</p>
             <button onClick={fetchJoke} disabled={loading}>
                 {loading ? 'Fetching...' : 'Fetch Joke'}
             </button>
@@ -30,9 +30,9 @@ function App() {
                 <p style={{ color: 'red' }}>
                     {error}
                     <br />
-                    <a href="#" onClick={fetchJoke}>
-                        Try again
-                    </a>
+                    <button onClick={fetchJoke} disabled={loading}>
+                        {loading ? 'Fetching...' : 'Try again'}
+                    </button>
                 </p>
             )}
             {joke && (
