@@ -107,7 +107,7 @@ function App() {
                             >
                                 <option value="">Select grade</option>
                                 {Array.from({ length: 12 }, (_, index) => (
-                                    <option key={index + 1} value={`Class ${index + 1}`}>
+                                    <option key={index + 1} value={`${index + 1}`}>
                                         Class {index + 1}
                                     </option>
                                 ))}
@@ -155,7 +155,7 @@ function App() {
                                     <tr key={student.id}>
                                         <td>{student.name}</td>
                                         <td>{student.age}</td>
-                                        <td>{student.grade}</td>
+                                        <td>Class {student.grade}</td>
                                         <td>
                                             <button
                                                 type="button"
